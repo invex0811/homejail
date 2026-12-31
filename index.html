@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>8 октября 2025</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --wall: #111314;
+      --wall-mid: #1a1d1e;
+      --chalk: #ebe6dc;
+      --chalk-dim: rgba(235, 230, 220, 0.56);
+      --amber: #d96b27;
+      --amber-glow: rgba(217, 107, 39, 0.22);
+      --iron-dark: #070809;
+      --iron-mid: #23272a;
+      --iron-edge: #3a4044;
+      --seam: rgba(235, 230, 220, 0.08);
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--wall);
+      color: var(--chalk);
+      font-family: 'Oswald', 'Arial Narrow', 'Impact', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      position: relative;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(2rem, 5vh, 4rem) clamp(1.2rem, 5vw, 3.5rem);
+      overflow-x: hidden;
+      background-color: var(--wall);
+      /* Бетонная стена + тусклый верхний свет и косые тени от окна камеры */
+      background-image:
+        radial-gradient(ellipse 68% 48% at 50% 6%, rgba(210, 218, 212, 0.11), transparent 68%),
+        radial-gradient(ellipse 55% 40% at 50% 96%, rgba(217, 107, 39, 0.07), transparent 72%),
+        repeating-linear-gradient(
+          0deg,
+          transparent 0px,
+          transparent 78px,
+          rgba(0, 0, 0, 0.22) 78px,
+          rgba(0, 0, 0, 0.22) 80px,
+          rgba(255, 255, 255, 0.015) 80px,
+          rgba(255, 255, 255, 0.015) 81px
+        ),
+        linear-gradient(180deg, #171a1b 0%, #101213 55%, #0a0b0c 100%);
+    }
+
+    /* Зернистость бетона + виньетка камеры */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.42;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+      mix-blend-mode: overlay;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+      box-shadow: inset 0 0 clamp(60px, 14vw, 180px) rgba(0, 0, 0, 0.88);
+    }
+
+    /* Фоновый слой: решётка, зарубки мелом на стене, луч света */
+    .cell-backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    /* Косой свет, падающий сквозь прутья */
+    .light-shaft {
+      position: absolute;
+      inset: -10% -20%;
+      background: linear-gradient(
+        118deg,
+        transparent 18%,
+        rgba(220, 228, 222, 0.045) 36%,
+        rgba(220, 228, 222, 0.015) 54%,
+        transparent 72%
+      );
+      animation: lampBreath 9s ease-in-out infinite;
+    }
+
+    @keyframes lampBreath {
+      0%, 100% { opacity: 0.72; }
+      50% { opacity: 1; }
+    }
+
+    /* Меловые зарубки (пятёрки) на бетоне */
+    .tally-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.075;
+    }
+
+    /* Металлические вертикальные прутья решётки */
+    .bars {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      justify-items: center;
+      opacity: 0.78;
+    }
+
+    .bar {
+      width: clamp(8px, 1.05vw, 15px);
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        #050607 0%,
+        #171a1c 22%,
+        #32383c 44%,
+        #141719 70%,
+        #040506 100%
+      );
+      box-shadow:
+        10px 0 22px rgba(0, 0, 0, 0.65),
+        -2px 0 8px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Центральные прутья слегка приглушены, чтобы цифры читались идеально */
+    .bar:nth-child(4),
+    .bar:nth-child(5),
+    .bar:nth-child(6) {
+      opacity: 0.34;
+    }
+
+    .bar:nth-child(3),
+    .bar:nth-child(7) {
+      opacity: 0.52;
+    }
+
+    /* Горизонтальные стальные поперечины сверху и снизу */
+    .crossbar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: clamp(14px, 2vh, 22px);
+      background: linear-gradient(
+        180deg,
+        #060708 0%,
+        #2d3337 32%,
+        #16191b 70%,
+        #050607 100%
+      );
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.75);
+      opacity: 0.85;
+    }
+
+    .crossbar--top {
+      top: clamp(14px, 3vh, 30px);
+    }
+
+    .crossbar--bottom {
+      bottom: clamp(14px, 3vh, 30px);
+    }
+
+    /* Основной контейнер счётчиков */
+    .stack {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: 980px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(0.35rem, 1.25vh, 0.95rem);
+      padding: clamp(1.2rem, 3.2vh, 2.5rem) clamp(1rem, 3.5vw, 3rem);
+      background: linear-gradient(
+        180deg,
+        rgba(14, 16, 17, 0.76) 0%,
+        rgba(12, 14, 15, 0.84) 50%,
+        rgba(10, 12, 13, 0.76) 100%
+      );
+      border: 1px solid rgba(235, 230, 220, 0.09);
+      box-shadow:
+        0 24px 64px rgba(0, 0, 0, 0.72),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06),
+        inset 0 0 40px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(2px);
+    }
+
+    /* Угловые стальные заклёпки на табличке */
+    .rivet {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #555d63, #1d2124 65%, #090a0b 100%);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.9), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+    }
+    .rivet--tl { top: 12px; left: 12px; }
+    .rivet--tr { top: 12px; right: 12px; }
+    .rivet--bl { bottom: 12px; left: 12px; }
+    .rivet--br { bottom: 12px; right: 12px; }
+
+    /* Тонкая тюремная оранжевая полоса сверху и снизу рамки */
+    .stack::before,
+    .stack::after {
+      content: "";
+      position: absolute;
+      left: 34px;
+      right: 34px;
+      height: 2px;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(217, 107, 39, 0.55) 20%,
+        rgba(217, 107, 39, 0.75) 50%,
+        rgba(217, 107, 39, 0.55) 80%,
+        transparent
+      );
+    }
+    .stack::before { top: 0; }
+    .stack::after { bottom: 0; opacity: 0.45; }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: center;
+      column-gap: 0.3em;
+      row-gap: 0.05em;
+      line-height: 1.02;
+      text-align: center;
+      width: 100%;
+      padding: clamp(0.22rem, 0.65vh, 0.48rem) 0;
+      border-bottom: 1px dashed var(--seam);
+    }
+
+    .row:last-child {
+      border-bottom: none;
+    }
+
+    .num {
+      font-family: 'Oswald', 'Arial Narrow', sans-serif;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.015em;
+      white-space: nowrap;
+      text-shadow:
+        0 3px 14px rgba(0, 0, 0, 0.85),
+        0 1px 0 rgba(0, 0, 0, 0.95);
+    }
+
+    .unit {
+      font-family: 'Oswald', 'Arial Narrow', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      font-size: max(0.52em, 0.92rem);
+      font-weight: 600;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+    }
+
+    /* Убывающая иерархия от лет до секунд */
+    .row--years {
+      font-size: clamp(3.8rem, 12.6vmin, 8.8rem);
+    }
+    .row--years .num {
+      font-weight: 700;
+      color: #f4efe6;
+      text-shadow:
+        0 4px 20px rgba(0, 0, 0, 0.92),
+        0 0 32px rgba(235, 230, 220, 0.14);
+    }
+    .row--years .unit {
+      color: var(--amber);
+      text-shadow: 0 2px 14px var(--amber-glow);
+    }
+
+    .row--months {
+      font-size: clamp(3.15rem, 10vmin, 7rem);
+    }
+    .row--months .num {
+      font-weight: 700;
+      color: rgba(242, 237, 228, 0.93);
+    }
+    .row--months .unit {
+      color: rgba(235, 230, 220, 0.62);
+    }
+
+    .row--weeks {
+      font-size: clamp(2.6rem, 7.9vmin, 5.55rem);
+    }
+    .row--weeks .num {
+      font-weight: 700;
+      color: rgba(236, 231, 222, 0.87);
+    }
+    .row--weeks .unit {
+      color: rgba(235, 230, 220, 0.56);
+    }
+
+    .row--days {
+      font-size: clamp(2.15rem, 6.3vmin, 4.45rem);
+    }
+    .row--days .num {
+      font-weight: 600;
+      color: rgba(232, 227, 218, 0.82);
+    }
+    .row--days .unit {
+      color: rgba(235, 230, 220, 0.5);
+    }
+
+    .row--hours {
+      font-size: clamp(1.8rem, 4.9vmin, 3.5rem);
+    }
+    .row--hours .num {
+      font-weight: 600;
+      color: rgba(226, 221, 212, 0.76);
+    }
+    .row--hours .unit {
+      color: rgba(235, 230, 220, 0.45);
+    }
+
+    .row--minutes {
+      font-size: clamp(1.5rem, 3.9vmin, 2.75rem);
+    }
+    .row--minutes .num {
+      font-weight: 500;
+      color: rgba(220, 215, 206, 0.7);
+    }
+    .row--minutes .unit {
+      color: rgba(235, 230, 220, 0.4);
+    }
+
+    .row--seconds {
+      font-size: clamp(1.3rem, 3.1vmin, 2.2rem);
+    }
+    .row--seconds .num {
+      font-family: 'JetBrains Mono', 'Consolas', monospace;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--amber);
+      text-shadow: 0 0 18px var(--amber-glow), 0 2px 8px rgba(0, 0, 0, 0.9);
+    }
+    .row--seconds .unit {
+      color: rgba(217, 107, 39, 0.72);
+    }
+
+    @media (max-width: 640px) {
+      .bars {
+        grid-template-columns: repeat(5, 1fr);
+      }
+      .bar:nth-child(n+6) {
+        display: none;
+      }
+      .bar:nth-child(3) {
+        opacity: 0.3;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="cell-backdrop" aria-hidden="true">
+    <div class="light-shaft"></div>
+
+    <!-- Меловые зарубки на бетонной стене -->
+    <svg class="tally-layer" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="tally" width="160" height="120" patternUnits="userSpaceOnUse">
+          <g stroke="#e8e3d9" stroke-width="2.2" stroke-linecap="round" fill="none">
+            <!-- Первая пятёрка -->
+            <path d="M18 22 L16 54 M28 20 L27 53 M39 23 L38 55 M49 21 L50 53 M12 48 L56 26" />
+            <!-- Вторая пятёрка -->
+            <path d="M92 68 L90 100 M103 66 L102 99 M113 69 L112 101 M124 67 L125 98 M86 95 L131 72" opacity="0.72" />
+            <!-- Три одиночные черты -->
+            <path d="M110 18 L109 42 M121 17 L120 43 M132 19 L131 41" opacity="0.55" />
+          </g>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#tally)" />
+    </svg>
+
+    <div class="bars">
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+    </div>
+
+    <div class="crossbar crossbar--top"></div>
+    <div class="crossbar crossbar--bottom"></div>
+  </div>
+
+  <main class="stack" aria-label="Отсчёт времени с 8 октября 2025 года">
+    <span class="rivet rivet--tl" aria-hidden="true"></span>
+    <span class="rivet rivet--tr" aria-hidden="true"></span>
+    <span class="rivet rivet--bl" aria-hidden="true"></span>
+    <span class="rivet rivet--br" aria-hidden="true"></span>
+
+    <div class="row row--years">
+      <span class="num" id="years-val">0</span>
+      <span class="unit" id="years-unit">ЛЕТ</span>
+    </div>
+    <div class="row row--months">
+      <span class="num" id="months-val">0</span>
+      <span class="unit" id="months-unit">МЕСЯЦЕВ</span>
+    </div>
+    <div class="row row--weeks">
+      <span class="num" id="weeks-val">0</span>
+      <span class="unit" id="weeks-unit">НЕДЕЛЬ</span>
+    </div>
+    <div class="row row--days">
+      <span class="num" id="days-val">0</span>
+      <span class="unit" id="days-unit">ДНЕЙ</span>
+    </div>
+    <div class="row row--hours">
+      <span class="num" id="hours-val">0</span>
+      <span class="unit" id="hours-unit">ЧАСОВ</span>
+    </div>
+    <div class="row row--minutes">
+      <span class="num" id="minutes-val">0</span>
+      <span class="unit" id="minutes-unit">МИНУТ</span>
+    </div>
+    <div class="row row--seconds">
+      <span class="num" id="seconds-val">0</span>
+      <span class="unit" id="seconds-unit">СЕКУНД</span>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const START_YEAR = 2025;
+      const START_MONTH = 9; // Октябрь (0-индексация)
+      const START_DAY = 8;
+
+      const startLocal = new Date(START_YEAR, START_MONTH, START_DAY, 0, 0, 0, 0);
+      const startUtcDay = Date.UTC(START_YEAR, START_MONTH, START_DAY);
+
+      const formatter = new Intl.NumberFormat('ru-RU');
+
+      const els = {
+        yearsVal: document.getElementById('years-val'),
+        yearsUnit: document.getElementById('years-unit'),
+        monthsVal: document.getElementById('months-val'),
+        monthsUnit: document.getElementById('months-unit'),
+        weeksVal: document.getElementById('weeks-val'),
+        weeksUnit: document.getElementById('weeks-unit'),
+        daysVal: document.getElementById('days-val'),
+        daysUnit: document.getElementById('days-unit'),
+        hoursVal: document.getElementById('hours-val'),
+        hoursUnit: document.getElementById('hours-unit'),
+        minutesVal: document.getElementById('minutes-val'),
+        minutesUnit: document.getElementById('minutes-unit'),
+        secondsVal: document.getElementById('seconds-val'),
+        secondsUnit: document.getElementById('seconds-unit'),
+      };
+
+      function pluralRu(n, forms) {
+        const abs = Math.abs(n) % 100;
+        const last = abs % 10;
+        if (abs >= 11 && abs <= 19) return forms[2];
+        if (last === 1) return forms[0];
+        if (last >= 2 && last <= 4) return forms[1];
+        return forms[2];
+      }
+
+      function setRow(valEl, unitEl, value, forms) {
+        const formatted = formatter.format(value);
+        if (valEl.textContent !== formatted) {
+          valEl.textContent = formatted;
+        }
+        const label = pluralRu(value, forms);
+        if (unitEl.textContent !== label) {
+          unitEl.textContent = label;
+        }
+      }
+
+      function update() {
+        const now = new Date();
+        const diffMs = Math.max(0, now.getTime() - startLocal.getTime());
+
+        let months = 0;
+        let years = 0;
+        let days = 0;
+        let weeks = 0;
+
+        if (diffMs > 0) {
+          months = (now.getFullYear() - START_YEAR) * 12 + (now.getMonth() - START_MONTH);
+          if (now.getDate() < START_DAY) {
+            months -= 1;
+          }
+          months = Math.max(0, months);
+          years = Math.floor(months / 12);
+
+          const nowUtcDay = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+          days = Math.max(0, Math.floor((nowUtcDay - startUtcDay) / 86400000));
+          weeks = Math.floor(days / 7);
+        }
+
+        const hours = Math.floor(diffMs / 3600000);
+        const minutes = Math.floor(diffMs / 60000);
+        const seconds = Math.floor(diffMs / 1000);
+
+        setRow(els.yearsVal, els.yearsUnit, years, ['ГОД', 'ГОДА', 'ЛЕТ']);
+        setRow(els.monthsVal, els.monthsUnit, months, ['МЕСЯЦ', 'МЕСЯЦА', 'МЕСЯЦЕВ']);
+        setRow(els.weeksVal, els.weeksUnit, weeks, ['НЕДЕЛЯ', 'НЕДЕЛИ', 'НЕДЕЛЬ']);
+        setRow(els.daysVal, els.daysUnit, days, ['ДЕНЬ', 'ДНЯ', 'ДНЕЙ']);
+        setRow(els.hoursVal, els.hoursUnit, hours, ['ЧАС', 'ЧАСА', 'ЧАСОВ']);
+        setRow(els.minutesVal, els.minutesUnit, minutes, ['МИНУТА', 'МИНУТЫ', 'МИНУТ']);
+        setRow(els.secondsVal, els.secondsUnit, seconds, ['СЕКУНДА', 'СЕКУНДЫ', 'СЕКУНД']);
+      }
+
+      let timerId = null;
+
+      function scheduleNext() {
+        update();
+        const delay = 1000 - (Date.now() % 1000) + 10;
+        timerId = setTimeout(scheduleNext, delay);
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) {
+          clearTimeout(timerId);
+          scheduleNext();
+        }
+      });
+
+      scheduleNext();
+    })();
+  </script>
+</body>
+</html>
