@@ -363,6 +363,60 @@
       color: rgba(217, 107, 39, 0.72);
     }
 
+    /* Нижняя врезная полоса с точным суммарным временем */
+    .exact-strip {
+      width: 100%;
+      margin-top: clamp(0.45rem, 1.4vh, 1rem);
+      padding: clamp(0.65rem, 1.5vh, 0.95rem) clamp(0.8rem, 2.2vw, 1.4rem);
+      background: rgba(6, 7, 8, 0.74);
+      border: 1px solid rgba(235, 230, 220, 0.1);
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.7);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: center;
+      column-gap: clamp(0.45rem, 1.2vw, 0.85rem);
+      row-gap: 0.35rem;
+      font-family: 'JetBrains Mono', 'Consolas', monospace;
+      font-size: clamp(0.82rem, 1.65vmin, 1.08rem);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .exact-part {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.32em;
+      white-space: nowrap;
+    }
+
+    .exact-num {
+      color: #f0ebe2;
+      font-weight: 700;
+    }
+
+    .exact-part--sec .exact-num {
+      color: var(--amber);
+      min-width: 2ch;
+      text-align: right;
+    }
+
+    .exact-unit {
+      color: rgba(235, 230, 220, 0.5);
+      font-weight: 600;
+      font-size: 0.82em;
+    }
+
+    .exact-part--sec .exact-unit {
+      color: rgba(217, 107, 39, 0.72);
+    }
+
+    .exact-sep {
+      color: rgba(217, 107, 39, 0.5);
+      user-select: none;
+    }
+
     @media (max-width: 640px) {
       .bars {
         grid-template-columns: repeat(5, 1fr);
@@ -447,6 +501,38 @@
       <span class="num" id="seconds-val">0</span>
       <span class="unit" id="seconds-unit">СЕКУНД</span>
     </div>
+
+    <div class="exact-strip" aria-label="Точное прошедшее время">
+      <span class="exact-part">
+        <span class="exact-num" id="exact-years-val">0</span>
+        <span class="exact-unit" id="exact-years-unit">ЛЕТ</span>
+      </span>
+      <span class="exact-sep" aria-hidden="true">·</span>
+      <span class="exact-part">
+        <span class="exact-num" id="exact-months-val">0</span>
+        <span class="exact-unit" id="exact-months-unit">МЕСЯЦЕВ</span>
+      </span>
+      <span class="exact-sep" aria-hidden="true">·</span>
+      <span class="exact-part">
+        <span class="exact-num" id="exact-days-val">0</span>
+        <span class="exact-unit" id="exact-days-unit">ДНЕЙ</span>
+      </span>
+      <span class="exact-sep" aria-hidden="true">·</span>
+      <span class="exact-part">
+        <span class="exact-num" id="exact-hours-val">0</span>
+        <span class="exact-unit" id="exact-hours-unit">ЧАСОВ</span>
+      </span>
+      <span class="exact-sep" aria-hidden="true">·</span>
+      <span class="exact-part">
+        <span class="exact-num" id="exact-minutes-val">0</span>
+        <span class="exact-unit" id="exact-minutes-unit">МИНУТ</span>
+      </span>
+      <span class="exact-sep" aria-hidden="true">·</span>
+      <span class="exact-part exact-part--sec">
+        <span class="exact-num" id="exact-seconds-val">0</span>
+        <span class="exact-unit" id="exact-seconds-unit">СЕКУНД</span>
+      </span>
+    </div>
   </main>
 
   <script>
@@ -475,6 +561,18 @@
         minutesUnit: document.getElementById('minutes-unit'),
         secondsVal: document.getElementById('seconds-val'),
         secondsUnit: document.getElementById('seconds-unit'),
+        exactYearsVal: document.getElementById('exact-years-val'),
+        exactYearsUnit: document.getElementById('exact-years-unit'),
+        exactMonthsVal: document.getElementById('exact-months-val'),
+        exactMonthsUnit: document.getElementById('exact-months-unit'),
+        exactDaysVal: document.getElementById('exact-days-val'),
+        exactDaysUnit: document.getElementById('exact-days-unit'),
+        exactHoursVal: document.getElementById('exact-hours-val'),
+        exactHoursUnit: document.getElementById('exact-hours-unit'),
+        exactMinutesVal: document.getElementById('exact-minutes-val'),
+        exactMinutesUnit: document.getElementById('exact-minutes-unit'),
+        exactSecondsVal: document.getElementById('exact-seconds-val'),
+        exactSecondsUnit: document.getElementById('exact-seconds-unit'),
       };
 
       function pluralRu(n, forms) {
@@ -506,6 +604,13 @@
         let days = 0;
         let weeks = 0;
 
+        let exactYears = 0;
+        let exactMonths = 0;
+        let exactDays = 0;
+        let exactHours = 0;
+        let exactMinutes = 0;
+        let exactSeconds = 0;
+
         if (diffMs > 0) {
           months = (now.getFullYear() - START_YEAR) * 12 + (now.getMonth() - START_MONTH);
           if (now.getDate() < START_DAY) {
@@ -517,6 +622,15 @@
           const nowUtcDay = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
           days = Math.max(0, Math.floor((nowUtcDay - startUtcDay) / 86400000));
           weeks = Math.floor(days / 7);
+
+          exactYears = years;
+          exactMonths = months % 12;
+          const anchorDate = new Date(START_YEAR, START_MONTH + months, START_DAY);
+          const anchorUtcDay = Date.UTC(anchorDate.getFullYear(), anchorDate.getMonth(), anchorDate.getDate());
+          exactDays = Math.max(0, Math.floor((nowUtcDay - anchorUtcDay) / 86400000));
+          exactHours = now.getHours();
+          exactMinutes = now.getMinutes();
+          exactSeconds = now.getSeconds();
         }
 
         const hours = Math.floor(diffMs / 3600000);
@@ -530,6 +644,13 @@
         setRow(els.hoursVal, els.hoursUnit, hours, ['ЧАС', 'ЧАСА', 'ЧАСОВ']);
         setRow(els.minutesVal, els.minutesUnit, minutes, ['МИНУТА', 'МИНУТЫ', 'МИНУТ']);
         setRow(els.secondsVal, els.secondsUnit, seconds, ['СЕКУНДА', 'СЕКУНДЫ', 'СЕКУНД']);
+
+        setRow(els.exactYearsVal, els.exactYearsUnit, exactYears, ['ГОД', 'ГОДА', 'ЛЕТ']);
+        setRow(els.exactMonthsVal, els.exactMonthsUnit, exactMonths, ['МЕСЯЦ', 'МЕСЯЦА', 'МЕСЯЦЕВ']);
+        setRow(els.exactDaysVal, els.exactDaysUnit, exactDays, ['ДЕНЬ', 'ДНЯ', 'ДНЕЙ']);
+        setRow(els.exactHoursVal, els.exactHoursUnit, exactHours, ['ЧАС', 'ЧАСА', 'ЧАСОВ']);
+        setRow(els.exactMinutesVal, els.exactMinutesUnit, exactMinutes, ['МИНУТА', 'МИНУТЫ', 'МИНУТ']);
+        setRow(els.exactSecondsVal, els.exactSecondsUnit, exactSeconds, ['СЕКУНДА', 'СЕКУНДЫ', 'СЕКУНД']);
       }
 
       let timerId = null;
